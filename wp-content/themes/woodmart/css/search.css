@@ -1,0 +1,165 @@
+/* ============================================================
+   SEARCH RESULTS PAGE — search.css
+   ============================================================ */
+
+
+/* ── Search Hero ─────────────────────────────────────────── */
+.search-hero {
+  padding-top: calc(var(--header-h) + clamp(32px, 4vw, 52px));
+  padding-bottom: clamp(28px, 3.5vw, 44px);
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+}
+
+/* Big search bar */
+.search-bar {
+  position: relative;
+  margin-bottom: clamp(22px, 2.8vw, 32px);
+}
+
+.search-bar__input {
+  width: 100%;
+  height: clamp(52px, 6vw, 64px);
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .1);
+  color: var(--c-white);
+  font-family: var(--font-body);
+  font-size: clamp(15px, 1.6vw, 17px);
+  padding: 0 clamp(48px, 6vw, 64px) 0 clamp(20px, 2.5vw, 28px);
+  outline: none;
+  transition: border-color .2s, background .2s;
+}
+
+.search-bar__input::placeholder { color: rgba(255, 255, 255, .28); }
+
+.search-bar__input:focus {
+  border-color: rgba(153, 238, 45, .4);
+  background: rgba(255, 255, 255, .07);
+}
+
+.search-bar__btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: clamp(48px, 6vw, 64px);
+  background: var(--c-green);
+  border: none;
+  color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: filter .2s;
+}
+
+.search-bar__btn:hover {
+  filter: brightness(1.08) drop-shadow(0 0 12px rgba(153, 238, 45, .4));
+}
+
+.search-bar__btn svg { width: 20px; height: 20px; }
+
+/* Results meta row */
+.search-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.search-meta__heading {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 34px);
+  color: var(--c-white);
+  line-height: 1.1;
+}
+
+.search-meta__heading em {
+  color: var(--c-green);
+  font-style: normal;
+}
+
+.search-meta__count {
+  font-size: 13px;
+  color: rgba(255, 255, 255, .35);
+  white-space: nowrap;
+}
+
+
+/* ── Toolbar (sort) ──────────────────────────────────────── */
+.search-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: clamp(20px, 2.5vw, 32px);
+}
+
+.search-toolbar__label {
+  font-size: 13px;
+  color: rgba(255, 255, 255, .38);
+  white-space: nowrap;
+}
+
+
+/* ── Product grid (reuses .shop-grid from shop.css) ──────── */
+.search-grid-wrap { margin-bottom: var(--section-gap); }
+
+/* Override grid columns for search layout (no sidebar) */
+.search-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+
+/* ── Empty state ─────────────────────────────────────────── */
+.search-empty {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 20px;
+  margin-bottom: var(--section-gap);
+}
+
+.search-empty.is-visible { display: flex; }
+
+.search-empty__icon {
+  color: rgba(255, 255, 255, .1);
+  margin-bottom: 24px;
+}
+
+.search-empty__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 44px);
+  color: var(--c-white);
+  margin-bottom: 12px;
+}
+
+.search-empty__text {
+  font-size: 15px;
+  color: rgba(255, 255, 255, .4);
+  margin-bottom: 28px;
+  line-height: 1.55;
+}
+
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .search-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 768px) {
+  .search-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .search-toolbar { justify-content: space-between; }
+}
+
+@media (max-width: 420px) {
+  .search-grid { gap: 8px; }
+}

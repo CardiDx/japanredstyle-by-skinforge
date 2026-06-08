@@ -1,0 +1,481 @@
+/* ============================================================
+   CONTACT PAGE — contact.css
+   Accent:  var(--cs-red)
+   Fonts:   Barlow Condensed (headings/UI) | Manrope (body)
+   Page ID: 61, slug: contact-us
+   ============================================================ */
+
+
+/* ── HERO ─────────────────────────────────────────────────── */
+.cntct-hero {
+    padding-top: calc(var(--header-h) + clamp(48px, 6vw, 88px));
+    padding-bottom: clamp(36px, 4.5vw, 60px);
+    background: var(--cs-bg-0, #080A0E);
+    position: relative;
+    overflow: hidden;
+}
+
+.cntct-hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 55% 80% at 30% 55%, rgba(245,34,45,0.07) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.cntct-hero__inner {
+    max-width: 680px;
+    position: relative;
+    z-index: 1;
+}
+
+.cntct-hero__heading {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--cs-txt, #F0F2F8);
+    margin: 0 0 20px;
+}
+
+.cntct-hero__heading em {
+    color: var(--cs-red);
+    font-style: normal;
+}
+
+.cntct-hero__sub {
+    font-family: 'Manrope', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--cs-txt2, #8B8F9A);
+    max-width: 480px;
+    margin: 0;
+}
+
+
+/* ── BODY SECTION ─────────────────────────────────────────── */
+.cntct-body {
+    background: var(--cs-bg-0, #080A0E);
+    padding: 60px 0 120px;
+    position: relative;
+}
+
+/* 2-column grid: left=info, right=form */
+.cntct-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 80px;
+    align-items: start;
+}
+
+
+/* ── LEFT: Info ───────────────────────────────────────────── */
+.cntct-info {
+    position: sticky;
+    top: calc(var(--header-h, 80px) + 24px);
+}
+
+.cntct-info__title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cs-txt);
+    margin-bottom: 10px;
+}
+
+.cntct-info__sub {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    color: var(--cs-txt2);
+    line-height: 1.6;
+    margin-bottom: 36px;
+    max-width: 340px;
+}
+
+.cntct-info__list {
+    list-style: none;
+    margin: 0 0 40px;
+    padding: 0;
+}
+
+.cntct-info__item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--cs-bdr);
+}
+
+.cntct-info__list li:first-child {
+    border-top: 1px solid var(--cs-bdr);
+}
+
+/* Circle icon */
+.cntct-info__icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(245,34,45,0.08);
+    border: 1px solid rgba(245,34,45,0.22);
+    color: var(--cs-red);
+}
+
+.cntct-info__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cntct-info__label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cs-txt3);
+}
+
+.cntct-info__val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--cs-txt);
+    text-decoration: none;
+    transition: color .2s;
+}
+
+a.cntct-info__val:hover {
+    color: var(--cs-red);
+}
+
+/* Decorative big "CS" text */
+.cntct-info__deco {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+}
+
+.cntct-info__deco-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 80px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.04em;
+    color: rgba(245,34,45,0.08);
+    user-select: none;
+    pointer-events: none;
+    flex-shrink: 0;
+}
+
+.cntct-info__deco-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(245,34,45,0.25) 0%, transparent 100%);
+}
+
+
+/* ── RIGHT: Form Card ─────────────────────────────────────── */
+.cntct-form-card {
+    background: var(--cs-bg-card, #0D1018);
+    border: 1px solid var(--cs-bdr);
+    padding: 44px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Red top stripe */
+.cntct-form-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--cs-red) 0%, rgba(245,34,45,0) 80%);
+}
+
+.cntct-form-card__header {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--cs-bdr);
+}
+
+.cntct-form-card__title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--cs-txt);
+    margin-bottom: 6px;
+}
+
+.cntct-form-card__sub {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    color: var(--cs-txt2);
+    line-height: 1.55;
+    margin: 0;
+}
+
+
+/* ── CF7 + native form field styles ──────────────────────── */
+
+/* CF7 resets */
+.cntct-form-card .wpcf7-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cntct-form-card .wpcf7-form > p {
+    margin: 0;
+}
+
+/* All text inputs and textarea */
+.cntct-form-card input[type="text"],
+.cntct-form-card input[type="email"],
+.cntct-form-card input[type="tel"],
+.cntct-form-card input[type="url"],
+.cntct-form-card textarea,
+.cntct-form-card .wpcf7-text,
+.cntct-form-card .wpcf7-email,
+.cntct-form-card .wpcf7-tel,
+.cntct-form-card .wpcf7-textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--cs-txt, #F0F2F8);
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    padding: 14px 16px;
+    outline: none;
+    transition: border-color .2s, background .2s;
+    box-sizing: border-box;
+    resize: vertical;
+    border-radius: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    display: block;
+}
+
+.cntct-form-card input::placeholder,
+.cntct-form-card textarea::placeholder {
+    color: var(--cs-txt3, #4A4E5A);
+}
+
+.cntct-form-card input:focus,
+.cntct-form-card textarea:focus {
+    border-color: rgba(245,34,45,0.50);
+    background: rgba(245,34,45,0.03);
+    outline: none;
+}
+
+.cntct-form-card textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+/* Submit button */
+.cntct-form-card .wpcf7-submit,
+.cntct-form-card input[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 52px;
+    background: linear-gradient(135deg, var(--cs-red), var(--cs-orange, #FF6B00));
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    transition: box-shadow .3s, transform .15s;
+    margin-top: 4px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cntct-form-card .wpcf7-submit::after,
+.cntct-form-card input[type="submit"]::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -80%;
+    width: 50%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: skewX(-20deg);
+    transition: left .5s ease;
+}
+
+.cntct-form-card .wpcf7-submit:hover::after,
+.cntct-form-card input[type="submit"]:hover::after {
+    left: 130%;
+}
+
+.cntct-form-card .wpcf7-submit:hover,
+.cntct-form-card input[type="submit"]:hover {
+    box-shadow: 0 8px 32px rgba(245,34,45,0.40);
+    transform: translateY(-2px);
+}
+
+/* Validation messages */
+.cntct-form-card .wpcf7-not-valid-tip {
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    color: var(--cs-red);
+    margin-top: 4px;
+    display: block;
+}
+
+.cntct-form-card .wpcf7-response-output {
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    padding: 14px 18px;
+    border-left: 3px solid rgba(245,34,45,0.5);
+    background: rgba(245,34,45,0.06);
+    color: var(--cs-txt2);
+    margin: 8px 0 0;
+    border-radius: 0;
+    border-top: none;
+    border-right: none;
+    border-bottom: none;
+}
+
+.cntct-form-card .wpcf7-mail-sent-ok {
+    border-left-color: rgba(34,197,94,0.5);
+    background: rgba(34,197,94,0.05);
+    color: var(--cs-txt);
+}
+
+
+/* ── Native fallback form ─────────────────────────────────── */
+.cntct-native-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cntct-native-form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.cntct-native-form__group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cntct-native-form label {
+    font-family: 'Manrope', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    color: var(--cs-txt3);
+}
+
+.cntct-native-form input,
+.cntct-native-form textarea {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: var(--cs-txt);
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    padding: 14px 16px;
+    outline: none;
+    transition: border-color .2s, background .2s;
+    box-sizing: border-box;
+    resize: vertical;
+    border-radius: 0;
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+}
+
+.cntct-native-form input::placeholder,
+.cntct-native-form textarea::placeholder {
+    color: var(--cs-txt3);
+}
+
+.cntct-native-form input:focus,
+.cntct-native-form textarea:focus {
+    border-color: rgba(245,34,45,0.50);
+    background: rgba(245,34,45,0.03);
+    outline: none;
+}
+
+.cntct-native-form textarea {
+    min-height: 140px;
+}
+
+.cntct-native-form__submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    height: 52px;
+    background: linear-gradient(135deg, var(--cs-red), var(--cs-orange, #FF6B00));
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    transition: box-shadow .3s, transform .15s;
+    position: relative;
+    overflow: hidden;
+}
+
+.cntct-native-form__submit:hover {
+    box-shadow: 0 8px 32px rgba(245,34,45,0.40);
+    transform: translateY(-2px);
+}
+
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .cntct-grid {
+        grid-template-columns: 1fr 1.1fr;
+        gap: 48px;
+    }
+}
+
+@media (max-width: 860px) {
+    .cntct-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    .cntct-info {
+        position: static;
+    }
+    .cntct-info__deco {
+        display: none;
+    }
+}
+
+@media (max-width: 580px) {
+    .cntct-hero { padding: 60px 0 44px; }
+    .cntct-body { padding: 40px 0 80px; }
+    .cntct-form-card { padding: 28px 20px; }
+    .cntct-native-form__row {
+        grid-template-columns: 1fr;
+    }
+}

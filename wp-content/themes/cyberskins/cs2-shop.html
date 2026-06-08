@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKULLMARKET — CS2 Skins</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Barlow+Condensed:wght@400;600;700;800&family=Manrope:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="main.css">
+  <script src="main.js" defer></script>
+</head>
+
+<body>
+
+
+  <!-- NAV -->
+  <nav id="main-nav">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">
+        <img src="logotype.png" alt="">
+      </div>
+      AKAISKINS
+    </a>
+    <ul class="nav-links">
+      <li><a href="#" class="active">Shop</a></li>
+      <li><a href="#">Discounts</a></li>
+      <li><a href="#">About us</a></li>
+      <li><a href="#">Contact us</a></li>
+      <li><a href="#">Faq</a></li>
+      <li><a href="#"></a></li>
+    </ul>
+    <div class="nav-actions">
+      <!-- Search -->
+      <button class="nav-icon-btn" title="Search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </button>
+      <!-- Favorites -->
+      <button class="nav-icon-btn" title="Favorites">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+        </svg>
+      </button>
+      <!-- Cart -->
+      <button class="nav-icon-btn" title="Cart">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1" />
+          <circle cx="20" cy="21" r="1" />
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+        </svg>
+        <span class="nav-cart-count">3</span>
+      </button>
+      <!-- Profile -->
+      <button class="nav-icon-btn" title="Profile">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+      </button>
+      <button class="btn-primary-nav">Sign In</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+
+      <!-- <video class="hero-video" autoplay muted loop playsinline>
+      <source src="hero-video.mp4" type="video/mp4">
+    </video> -->
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-slashes"></div>
+    <div class="hero-scan"></div>
+
+    <div class="hero-inner">
+      <!-- LEFT -->
+      <div class="hero-left">
+
+        <h1 class="hero-title">
+          Rare CS2 <span class="outline-line">Skins</span><br>
+          <span class="glitch-word red-line" data-text="Without">Without</span> Overpaying
+        </h1>
+
+        <p class="hero-sub">Buy knives, gloves and rifles with instant delivery.<br>No bots. No hidden fees. Just clean
+          deals.</p>
+
+        <div class="hero-ctas">
+          <button class="btn-main" id="btn-shop">
+            Shop Skins
+          </button>
+          <button class="btn-sec">Sell Your Skins</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="stat-val" data-target="24000" data-suffix="K+">0</div>
+            <div class="stat-lbl">Trades done</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val" data-target="4.9" data-float="1">0</div>
+            <div class="stat-lbl">Rating</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">&lt;60s</div>
+            <div class="stat-lbl">Delivery</div>
+          </div>
+          <div class="stat">
+            <div class="stat-val">0%</div>
+            <div class="stat-lbl">Hidden fees</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT — product cards stack -->
+      <div class="hero-right" id="hero-right">
+        <div class="sparks-layer" id="sparks-layer"></div>
+
+        <div class="hero-cards">
+
+          <!-- Card 1: AK-47 Asiimov -->
+          <div class="prod-card pc-restricted">
+            <div class="prod-img">
+              <div class="prod-img-bg"></div>
+              <div class="prod-hex-glow"></div>
+              <div class="prod-hex"></div>
+              <img class="prod-weapon-icon" src="product-1.png" alt="AK-47 Asiimov">
+              <div class="prod-logo-mark"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor">
+                  <polygon points="4,0 8,4 4,8 0,4" />
+                </svg></div>
+              <button class="prod-fav"><svg width="14" height="13" viewBox="0 0 14 13" fill="none">
+                  <path
+                    d="M7 11.5C7 11.5 1 7.5 1 4C1 2.343 2.343 1 4 1C5.2 1 6.2 1.72 7 2.6C7.8 1.72 8.8 1 10 1C11.657 1 13 2.343 13 4C13 7.5 7 11.5 7 11.5Z"
+                    stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                </svg></button>
+            </div>
+            <div class="prod-body">
+              <div class="prod-skin-name">Asiimov</div>
+              <div class="prod-weapon-type">AK-47</div>
+              <div class="prod-price-row">
+                <span class="prod-price">€189.00</span>
+                <button class="btn-prod-buy">Buy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Karambit Fade -->
+          <div class="prod-card pc-gold">
+            <div class="prod-img">
+              <div class="prod-img-bg"></div>
+              <div class="prod-hex-glow"></div>
+              <div class="prod-hex"></div>
+              <img class="prod-weapon-icon" src="product-2.png" alt="Karambit Fade">
+              <div class="prod-logo-mark"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor">
+                  <polygon points="4,0 8,4 4,8 0,4" />
+                </svg></div>
+              <button class="prod-fav"><svg width="14" height="13" viewBox="0 0 14 13" fill="none">
+                  <path
+                    d="M7 11.5C7 11.5 1 7.5 1 4C1 2.343 2.343 1 4 1C5.2 1 6.2 1.72 7 2.6C7.8 1.72 8.8 1 10 1C11.657 1 13 2.343 13 4C13 7.5 7 11.5 7 11.5Z"
+                    stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                </svg></button>
+            </div>
+            <div class="prod-body">
+              <div class="prod-skin-name">Fade</div>
+              <div class="prod-weapon-type">★ Karambit</div>
+              <div class="prod-price-row">
+                <span class="prod-price">€2,190.00</span>
+                <button class="btn-prod-buy">Buy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: AWP Dragon Lore -->
+          <div class="prod-card pc-covert">
+            <div class="prod-img">
+              <div class="prod-img-bg"></div>
+              <div class="prod-hex-glow"></div>
+              <div class="prod-hex"></div>
+              <img class="prod-weapon-icon" src="product-3.png" alt="AWP Dragon Lore">
+              <div class="prod-logo-mark"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor">
+                  <polygon points="4,0 8,4 4,8 0,4" />
+                </svg></div>
+              <button class="prod-fav"><svg width="14" height="13" viewBox="0 0 14 13" fill="none">
+                  <path
+                    d="M7 11.5C7 11.5 1 7.5 1 4C1 2.343 2.343 1 4 1C5.2 1 6.2 1.72 7 2.6C7.8 1.72 8.8 1 10 1C11.657 1 13 2.343 13 4C13 7.5 7 11.5 7 11.5Z"
+                    stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+                </svg></button>
+            </div>
+            <div class="prod-body">
+              <div class="prod-skin-name">Dragon Lore</div>
+              <div class="prod-weapon-type">AWP</div>
+              <div class="prod-price-row">
+                <span class="prod-price">€4,350.00</span>
+                <button class="btn-prod-buy">Buy</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-cut"></div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="cats-section" id="cats">
+    <div class="sec-header">
+      <div>
+        <h2 class="sec-title">Shop <span>Categories</span></h2>
+      </div>
+      <button class="btn-view-all">
+        View all items
+        <span class="va-arrow">&#8594;</span>
+      </button>
+    </div>
+
+    <div class="cats-grid">
+
+      <!-- KNIVES -->
+      <div class="cat-card cc-tall c-knives">
+        <img class="cc-img" src="kinfe.png" alt="Knives">
+        <div class="cc-overlay"></div>
+        <div class="cc-sweep"></div>
+        <div class="cc-accent acc-red"></div>
+        <div class="cc-corner-glow"></div>
+        <div class="cc-diag"></div>
+        <div class="cc-hot" style="background:var(--red)">Most Wanted</div>
+        <div class="cc-content">
+          <div class="cc-name cc-name-lg">Knives</div>
+          <div class="cc-sub">Karambit · Butterfly · M9 Bayonet · Huntsman</div>
+        </div>
+      </div>
+
+      <!-- GLOVES -->
+      <div class="cat-card cc-tall c-gloves">
+        <img class="cc-img" src="gloves.png" alt="Gloves">
+        <div class="cc-overlay"></div>
+        <div class="cc-sweep"></div>
+        <div class="cc-accent acc-gold"></div>
+        <div class="cc-corner-glow"></div>
+        <div class="cc-diag"></div>
+        <div class="cc-content">
+          <div class="cc-name cc-name-lg">Gloves</div>
+          <div class="cc-sub">Sport Gloves · Specialist · Hand Wraps · Bloodhound</div>
+        </div>
+      </div>
+
+      <!-- SNIPER RIFLES -->
+      <div class="cat-card cc-medium c-sniper">
+        <img class="cc-img" src="awp.png" alt="Sniper Rifles">
+        <div class="cc-overlay"></div>
+        <div class="cc-sweep"></div>
+        <div class="cc-accent acc-blue"></div>
+        <div class="cc-corner-glow"></div>
+        <div class="cc-diag"></div>
+        <div class="cc-content">
+          <div class="cc-name cc-name-md">Sniper Rifles</div>
+          <div class="cc-sub">AWP · SSG 08 · SCAR-20 · G3SG1</div>
+        </div>
+      </div>
+
+      <!-- RIFLES -->
+      <div class="cat-card cc-medium c-rifles">
+        <img class="cc-img" src="rifles.png" alt="Rifles">
+        <div class="cc-overlay"></div>
+        <div class="cc-sweep"></div>
+        <div class="cc-accent acc-orange"></div>
+        <div class="cc-corner-glow"></div>
+        <div class="cc-diag"></div>
+        <div class="cc-hot" style="background:var(--orange)">Popular</div>
+        <div class="cc-content">
+          <div class="cc-name cc-name-md">Rifles</div>
+          <div class="cc-sub">AK-47 · M4A4 · M4A1-S · FAMAS</div>
+        </div>
+      </div>
+
+      <!-- MACHINEGUNS -->
+      <div class="cat-card cc-small c-mg">
+        <img class="cc-img" src="machineguns.png" alt="Machineguns">
+        <div class="cc-overlay"></div>
+        <div class="cc-sweep"></div>
+        <div class="cc-accent acc-teal"></div>
+        <div class="cc-corner-glow"></div>
+        <div class="cc-diag"></div>
+        <div class="cc-content">
+          <div class="cc-name cc-name-md">Machineguns</div>
+          <div class="cc-sub">M249 · Negev</div>
+        </div>
+      </div>
+
+      <!-- PISTOLS -->
+      <div class="cat-card cc-small c-pistols">
+        <img class="cc-img" src="pistol.png" alt="Pistols">
+        <div class="cc-overlay"></div>
+        <div class="cc-sweep"></div>
+        <div class="cc-accent acc-purple"></div>
+        <div class="cc-corner-glow"></div>
+        <div class="cc-diag"></div>
+        <div class="cc-content">
+          <div class="cc-name cc-name-sm">Pistols</div>
+          <div class="cc-sub">Desert Eagle · Glock-18 · USP-S</div>
+        </div>
+      </div>
+
+      <!-- SMGs -->
+      <div class="cat-card cc-small c-smgs">
+        <img class="cc-img" src="smg.png" alt="SMGs">
+        <div class="cc-overlay"></div>
+        <div class="cc-sweep"></div>
+        <div class="cc-accent acc-red"></div>
+        <div class="cc-corner-glow"></div>
+        <div class="cc-diag"></div>
+        <div class="cc-content">
+          <div class="cc-name cc-name-sm">SMGs</div>
+          <div class="cc-sub">MP9 · UMP-45 · MAC-10</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOT DROPS -->
+  <section class="hotdrops-section" id="hot-drops">
+    <div class="sec-header">
+      <div>
+        <h2 class="sec-title">Hot Drops <span>Today</span></h2>
+      </div>
+      <button class="btn-view-all">View all deals <span class="va-arrow">&#8594;</span></button>
+    </div>
+
+    <div class="hd-grid">
+
+      <!-- Card 1 — Karambit Doppler -->
+      <div class="hd-card">
+        <div class="hd-img-wrap">
+          <div class="prod-img-bg"></div>
+          <div class="prod-hex-glow"></div>
+          <div class="prod-hex"></div>
+          <img class="prod-weapon-icon" src="product-1.png" alt="Karambit Doppler">
+          <button class="hd-fav"><svg width="14" height="13" viewBox="0 0 14 13" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M7 11.5C7 11.5 1 7.5 1 4C1 2.343 2.343 1 4 1C5.2 1 6.2 1.72 7 2.6C7.8 1.72 8.8 1 10 1C11.657 1 13 2.343 13 4C13 7.5 7 11.5 7 11.5Z"
+                stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+            </svg></button>
+        </div>
+        <div class="hd-body">
+          <div class="hd-skin-name">Doppler</div>
+          <div class="hd-weapon-type">★ Karambit</div>
+          <div class="hd-price-row">
+            <span class="hd-price">€1,349.00</span>
+            <button class="btn-hd-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 — AK-47 Bloodsport -->
+      <div class="hd-card">
+        <div class="hd-img-wrap">
+          <div class="prod-img-bg"></div>
+          <div class="prod-hex-glow"></div>
+          <div class="prod-hex"></div>
+          <img class="prod-weapon-icon" src="product-2.png" alt="AK-47 Bloodsport">
+          <button class="hd-fav"><svg width="14" height="13" viewBox="0 0 14 13" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M7 11.5C7 11.5 1 7.5 1 4C1 2.343 2.343 1 4 1C5.2 1 6.2 1.72 7 2.6C7.8 1.72 8.8 1 10 1C11.657 1 13 2.343 13 4C13 7.5 7 11.5 7 11.5Z"
+                stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+            </svg></button>
+        </div>
+        <div class="hd-body">
+          <div class="hd-skin-name">Bloodsport</div>
+          <div class="hd-weapon-type">AK-47</div>
+          <div class="hd-price-row">
+            <span class="hd-price">€185.00</span>
+            <button class="btn-hd-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 — P90 Asiimov -->
+      <div class="hd-card pc-restricted">
+        <div class="hd-img-wrap">
+          <div class="prod-img-bg"></div>
+          <div class="prod-hex-glow"></div>
+          <div class="prod-hex"></div>
+          <img class="prod-weapon-icon" src="product-3.png" alt="P90 Asiimov">
+          <button class="hd-fav"><svg width="14" height="13" viewBox="0 0 14 13" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M7 11.5C7 11.5 1 7.5 1 4C1 2.343 2.343 1 4 1C5.2 1 6.2 1.72 7 2.6C7.8 1.72 8.8 1 10 1C11.657 1 13 2.343 13 4C13 7.5 7 11.5 7 11.5Z"
+                stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+            </svg></button>
+        </div>
+        <div class="hd-body">
+          <div class="hd-skin-name">Asiimov</div>
+          <div class="hd-weapon-type">P90</div>
+          <div class="hd-price-row">
+            <span class="hd-price">€278.90</span>
+            <button class="btn-hd-buy">Buy Now</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- POPULAR CATALOG -->
+  <section class="catalog-section" id="catalog">
+    <div class="sec-header">
+      <div>
+        <h2 class="sec-title">Popular <span>Right Now</span></h2>
+      </div>
+      <button class="btn-view-all">View all items <span class="va-arrow">&#8594;</span></button>
+    </div>
+
+    <div class="catalog-layout">
+
+      <div class="prod-grid">
+
+        <!-- P90 Asiimov -->
+        <div class="prod-card pc-restricted">
+          <div class="prod-img">
+            <div class="prod-img-bg"></div>
+            <div class="prod-hex-glow"></div>
+            <div class="prod-hex"></div>
+            <img class="prod-weapon-icon" src="product-3.png" alt="P90 Asiimov">
+            <div class="prod-logo-mark"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <polygon points="4,0 8,4 4,8 0,4" />
+              </svg></div>
+            <button class="prod-fav"><svg width="14" height="13" viewBox="0 0 14 13" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7 11.5C7 11.5 1 7.5 1 4C1 2.343 2.343 1 4 1C5.2 1 6.2 1.72 7 2.6C7.8 1.72 8.8 1 10 1C11.657 1 13 2.343 13 4C13 7.5 7 11.5 7 11.5Z"
+                  stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              </svg></button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-skin-name">Asiimov</div>
+            <div class="prod-weapon-type">P90</div>
+            <div class="prod-price-row">
+              <span class="prod-price">€278.90</span>
+              <button class="btn-prod-buy">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AK-47 Bloodsport -->
+        <div class="prod-card">
+          <div class="prod-img">
+            <div class="prod-img-bg"></div>
+            <div class="prod-hex-glow"></div>
+            <div class="prod-hex"></div>
+            <img class="prod-weapon-icon" src="product-2.png" alt="AK-47 Bloodsport">
+            <div class="prod-logo-mark"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <polygon points="4,0 8,4 4,8 0,4" />
+              </svg></div>
+            <button class="prod-fav"><svg width="14" height="13" viewBox="0 0 14 13" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7 11.5C7 11.5 1 7.5 1 4C1 2.343 2.343 1 4 1C5.2 1 6.2 1.72 7 2.6C7.8 1.72 8.8 1 10 1C11.657 1 13 2.343 13 4C13 7.5 7 11.5 7 11.5Z"
+                  stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              </svg></button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-skin-name">Bloodsport</div>
+            <div class="prod-weapon-type">AK-47</div>
+            <div class="prod-price-row">
+              <span class="prod-price">€185.00</span>
+              <button class="btn-prod-buy">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Karambit Doppler -->
+        <div class="prod-card">
+          <div class="prod-img">
+            <div class="prod-img-bg"></div>
+            <div class="prod-hex-glow"></div>
+            <div class="prod-hex"></div>
+            <img class="prod-weapon-icon" src="product-1.png" alt="Karambit Doppler">
+            <div class="prod-logo-mark"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <polygon points="4,0 8,4 4,8 0,4" />
+              </svg></div>
+            <button class="prod-fav"><svg width="14" height="13" viewBox="0 0 14 13" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7 11.5C7 11.5 1 7.5 1 4C1 2.343 2.343 1 4 1C5.2 1 6.2 1.72 7 2.6C7.8 1.72 8.8 1 10 1C11.657 1 13 2.343 13 4C13 7.5 7 11.5 7 11.5Z"
+                  stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              </svg></button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-skin-name">Doppler</div>
+            <div class="prod-weapon-type">★ Karambit</div>
+            <div class="prod-price-row">
+              <span class="prod-price">€1,349.00</span>
+              <button class="btn-prod-buy">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- AWP Asiimov -->
+        <div class="prod-card">
+          <div class="prod-img">
+            <div class="prod-img-bg"></div>
+            <div class="prod-hex-glow"></div>
+            <div class="prod-hex"></div>
+            <img class="prod-weapon-icon" src="product-3.png" alt="AWP Asiimov">
+            <div class="prod-logo-mark"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <polygon points="4,0 8,4 4,8 0,4" />
+              </svg></div>
+            <button class="prod-fav"><svg width="14" height="13" viewBox="0 0 14 13" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7 11.5C7 11.5 1 7.5 1 4C1 2.343 2.343 1 4 1C5.2 1 6.2 1.72 7 2.6C7.8 1.72 8.8 1 10 1C11.657 1 13 2.343 13 4C13 7.5 7 11.5 7 11.5Z"
+                  stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              </svg></button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-skin-name">Asiimov</div>
+            <div class="prod-weapon-type">AWP</div>
+            <div class="prod-price-row">
+              <span class="prod-price">€89.00</span>
+              <button class="btn-prod-buy">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sport Gloves -->
+        <div class="prod-card pc-gold">
+          <div class="prod-img">
+            <div class="prod-img-bg"></div>
+            <div class="prod-hex-glow"></div>
+            <div class="prod-hex"></div>
+            <img class="prod-weapon-icon" src="product-2.png" alt="Sport Gloves">
+            <div class="prod-logo-mark"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <polygon points="4,0 8,4 4,8 0,4" />
+              </svg></div>
+            <button class="prod-fav"><svg width="14" height="13" viewBox="0 0 14 13" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7 11.5C7 11.5 1 7.5 1 4C1 2.343 2.343 1 4 1C5.2 1 6.2 1.72 7 2.6C7.8 1.72 8.8 1 10 1C11.657 1 13 2.343 13 4C13 7.5 7 11.5 7 11.5Z"
+                  stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              </svg></button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-skin-name">Pandora's Box</div>
+            <div class="prod-weapon-type">★ Sport Gloves</div>
+            <div class="prod-price-row">
+              <span class="prod-price">€620.00</span>
+              <button class="btn-prod-buy">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- M4A1-S Hyper Beast -->
+        <div class="prod-card">
+          <div class="prod-img">
+            <div class="prod-img-bg"></div>
+            <div class="prod-hex-glow"></div>
+            <div class="prod-hex"></div>
+            <img class="prod-weapon-icon" src="product-1.png" alt="M4A1-S Hyper Beast">
+            <div class="prod-logo-mark"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <polygon points="4,0 8,4 4,8 0,4" />
+              </svg></div>
+            <button class="prod-fav"><svg width="14" height="13" viewBox="0 0 14 13" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7 11.5C7 11.5 1 7.5 1 4C1 2.343 2.343 1 4 1C5.2 1 6.2 1.72 7 2.6C7.8 1.72 8.8 1 10 1C11.657 1 13 2.343 13 4C13 7.5 7 11.5 7 11.5Z"
+                  stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              </svg></button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-skin-name">Hyper Beast</div>
+            <div class="prod-weapon-type">M4A1-S</div>
+            <div class="prod-price-row">
+              <span class="prod-price">€52.40</span>
+              <button class="btn-prod-buy">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Desert Eagle Blaze -->
+        <div class="prod-card pc-gold">
+          <div class="prod-img">
+            <div class="prod-img-bg"></div>
+            <div class="prod-hex-glow"></div>
+            <div class="prod-hex"></div>
+            <img class="prod-weapon-icon" src="product-2.png" alt="Desert Eagle Blaze">
+            <div class="prod-logo-mark"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <polygon points="4,0 8,4 4,8 0,4" />
+              </svg></div>
+            <button class="prod-fav"><svg width="14" height="13" viewBox="0 0 14 13" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7 11.5C7 11.5 1 7.5 1 4C1 2.343 2.343 1 4 1C5.2 1 6.2 1.72 7 2.6C7.8 1.72 8.8 1 10 1C11.657 1 13 2.343 13 4C13 7.5 7 11.5 7 11.5Z"
+                  stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              </svg></button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-skin-name">Blaze</div>
+            <div class="prod-weapon-type">Desert Eagle</div>
+            <div class="prod-price-row">
+              <span class="prod-price">€147.00</span>
+              <button class="btn-prod-buy">Buy</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- M9 Bayonet Tiger Tooth -->
+        <div class="prod-card pc-gold">
+          <div class="prod-img">
+            <div class="prod-img-bg"></div>
+            <div class="prod-hex-glow"></div>
+            <div class="prod-hex"></div>
+            <img class="prod-weapon-icon" src="product-1.png" alt="M9 Bayonet Tiger Tooth">
+            <div class="prod-logo-mark"><svg width="8" height="8" viewBox="0 0 8 8" fill="currentColor"
+                xmlns="http://www.w3.org/2000/svg">
+                <polygon points="4,0 8,4 4,8 0,4" />
+              </svg></div>
+            <button class="prod-fav"><svg width="14" height="13" viewBox="0 0 14 13" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7 11.5C7 11.5 1 7.5 1 4C1 2.343 2.343 1 4 1C5.2 1 6.2 1.72 7 2.6C7.8 1.72 8.8 1 10 1C11.657 1 13 2.343 13 4C13 7.5 7 11.5 7 11.5Z"
+                  stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              </svg></button>
+          </div>
+          <div class="prod-body">
+            <div class="prod-skin-name">Tiger Tooth</div>
+            <div class="prod-weapon-type">★ M9 Bayonet</div>
+            <div class="prod-price-row">
+              <span class="prod-price">€412.00</span>
+              <button class="btn-prod-buy">Buy</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG / GUIDES -->
+  <section class="blog-section" id="blog">
+    <div class="sec-header">
+      <div>
+        <h2 class="sec-title">Skin Guides & <span>Market Tips</span></h2>
+      </div>
+      <button class="btn-view-all">All articles <span class="va-arrow">&#8594;</span></button>
+    </div>
+    <p style="color:var(--txt2);font-size:14px;margin-top:-32px;margin-bottom:48px;">Learn how to choose better skins
+      and avoid overpaying.</p>
+
+    <div class="blog-grid">
+
+      <div class="blog-card">
+        <div class="blog-card-top"></div>
+        <div class="blog-img-wrap"><img class="blog-img" src="article-image.png" alt="Best CS2 Knives"></div>
+        <span class="blog-tag">Knives</span>
+        <div class="blog-title">Best CS2 Knives to Buy in 2026</div>
+        <div class="blog-desc">A ranked list of the most iconic knife skins — from Karambit Fade to Butterfly Marble
+          Fade — and where each fits your budget.</div>
+        <div class="blog-footer">
+          <span class="blog-read">Read more <span class="blog-read-arrow"><svg width="14" height="10"
+                viewBox="0 0 14 10" fill="none">
+                <path d="M1 5H13M9 1L13 5L9 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></span></span>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-card-top"></div>
+        <div class="blog-img-wrap"><img class="blog-img" src="article-image.png" alt="Factory New vs Field-Tested">
+        </div>
+        <span class="blog-tag">Condition</span>
+        <div class="blog-title">Factory New vs Field-Tested: What to Choose?</div>
+        <div class="blog-desc">The visual difference is smaller than you think. We break down the float value system and
+          when paying for FN is actually worth it.</div>
+        <div class="blog-footer">
+          <span class="blog-read">Read more <span class="blog-read-arrow"><svg width="14" height="10"
+                viewBox="0 0 14 10" fill="none">
+                <path d="M1 5H13M9 1L13 5L9 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></span></span>
+        </div>
+      </div>
+
+      <div class="blog-card">
+        <div class="blog-card-top"></div>
+        <div class="blog-img-wrap"><img class="blog-img" src="article-image.png" alt="P90 Asiimov Price Guide"></div>
+        <span class="blog-tag">Price Guide</span>
+        <div class="blog-title">P90 Asiimov Price Guide</div>
+        <div class="blog-desc">Why this skin holds its value, StatTrak vs non-ST spread, and the best time to buy based
+          on market history.</div>
+        <div class="blog-footer">
+          <span class="blog-read">Read more <span class="blog-read-arrow"><svg width="14" height="10"
+                viewBox="0 0 14 10" fill="none">
+                <path d="M1 5H13M9 1L13 5L9 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></span></span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="hiw-section" id="how-it-works">
+    <div class="sec-header">
+      <div>
+        <h2 class="sec-title">How It <span>Works</span></h2>
+      </div>
+    </div>
+
+    <div class="hiw-line"></div>
+
+    <div class="hiw-grid">
+
+      <div class="hiw-step">
+        <div class="hiw-node">
+          <div class="hiw-node-pulse"></div>
+          <div class="hiw-node-ring"></div>
+          <span class="hiw-icon"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <circle cx="7.5" cy="7.5" r="5.5" stroke="currentColor" stroke-width="1.5" />
+              <path d="M13 13L16.5 16.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg></span>
+          <span class="hiw-num">1</span>
+        </div>
+        <div class="hiw-title">Browse & Filter</div>
+        <div class="hiw-desc">Search by weapon, rarity, exterior or price. Find exactly what you want in seconds.</div>
+      </div>
+
+      <div class="hiw-step">
+        <div class="hiw-node">
+          <div class="hiw-node-pulse"></div>
+          <div class="hiw-node-ring"></div>
+          <span class="hiw-icon"><svg width="18" height="16" viewBox="0 0 18 16" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 1H3L5.5 11H14L16 5H4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <circle cx="7" cy="14" r="1.5" fill="currentColor" />
+              <circle cx="12.5" cy="14" r="1.5" fill="currentColor" />
+            </svg></span>
+          <span class="hiw-num">2</span>
+        </div>
+        <div class="hiw-title">Add to Cart</div>
+        <div class="hiw-desc">Select your skin, check float value and screenshots, then add it to your cart.</div>
+      </div>
+
+      <div class="hiw-step">
+        <div class="hiw-node">
+          <div class="hiw-node-pulse"></div>
+          <div class="hiw-node-ring"></div>
+          <span class="hiw-icon"><svg width="20" height="15" viewBox="0 0 20 15" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <rect x="1" y="1" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.5" />
+              <path d="M1 5.5H19" stroke="currentColor" stroke-width="1.5" />
+              <path d="M4 9.5H7.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg></span>
+          <span class="hiw-num">3</span>
+        </div>
+        <div class="hiw-title">Pay Securely</div>
+        <div class="hiw-desc">Checkout with card, crypto or balance. All prices in euros, no hidden fees.</div>
+      </div>
+
+      <div class="hiw-step">
+        <div class="hiw-node">
+          <div class="hiw-node-pulse"></div>
+          <div class="hiw-node-ring"></div>
+          <span class="hiw-icon"><svg width="13" height="20" viewBox="0 0 13 20" fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <path d="M8 1L1 11H7L5 19L13 8H7L8 1Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+            </svg></span>
+          <span class="hiw-num">4</span>
+        </div>
+        <div class="hiw-title">Instant Delivery</div>
+        <div class="hiw-desc">Skin lands in your CS2 inventory in under 60 seconds. No bots, no wait.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-section" id="cta">
+    <div class="cta-inner">
+      <h2 class="cta-title">Find Your Next CS2<br>Skin in Seconds</h2>
+      <p class="cta-sub">Search by weapon, rarity, price or exterior — and buy securely with euro pricing.</p>
+      <div class="cta-search">
+        <input type="text" placeholder="Search AK-47, Karambit, P90...">
+        <button class="cta-search-btn">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+
+    <div class="footer-top">
+
+      <!-- Brand -->
+      <div class="footer-col-wrap">
+   
+
+        <a href="#" class="footer-logo-link">
+          <div class="nav-logo-icon">
+            <img src="logotype.png" alt="">
+          </div>
+          AKAISKINS
+        </a>
+
+        <p class="footer-desc">The fastest and safest marketplace for CS2 skins. Euro pricing, instant delivery, zero
+          hidden fees.</p>
+        <div class="footer-socials">
+          <!-- Facebook -->
+          <a href="#" class="footer-social" aria-label="Facebook">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M9 6V4.5C9 3.95 9.45 3.5 10 3.5H11V1.5H9.5C8.12 1.5 7 2.62 7 4V6H5V8H7V14.5H9V8H11L11.5 6H9Z"
+                fill="currentColor" />
+            </svg>
+          </a>
+          <!-- Instagram -->
+          <a href="#" class="footer-social" aria-label="Instagram">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="1.5" y="1.5" width="13" height="13" rx="3.5" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.4" />
+              <circle cx="11.5" cy="4.5" r="0.8" fill="currentColor" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Shop links -->
+      <div class="footer-col-wrap">
+        <div class="footer-col-title">Shop</div>
+        <ul class="footer-col-links">
+          <li><a href="#">Shop</a></li>
+          <li><a href="#">Knives</a></li>
+          <li><a href="#">Gloves</a></li>
+          <li><a href="#">Rifles</a></li>
+          <li><a href="#">Sniper Rifles</a></li>
+          <li><a href="#">Pistols</a></li>
+          <li><a href="#">SMGs</a></li>
+          <li><a href="#">Machineguns</a></li>
+          <li><a href="#">Discounts</a></li>
+        </ul>
+      </div>
+
+      <!-- Company links -->
+      <div class="footer-col-wrap">
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-col-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal links -->
+      <div class="footer-col-wrap">
+        <div class="footer-col-title">Legal</div>
+        <ul class="footer-col-links">
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Cookies Policy</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Return Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Support card -->
+
+
+    </div><!-- /footer-top -->
+
+    <!-- Footer bottom bar -->
+    <div class="footer-bottom">
+
+      <p class="footer-copy">© 2025 SKULLMARKET. All rights reserved.</p>
+
+
+    </div><!-- /footer-bottom -->
+
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,302 @@
+# Translation of Plugins - TermsFeed AutoTerms: Privacy Policy Generator, Cookie Consent, GDPR, CCPA, Terms &amp; Conditions, Disclaimers, Cookies Policy, EULA - Stable (latest release) in Russian
+# This file is distributed under the same license as the Plugins - TermsFeed AutoTerms: Privacy Policy Generator, Cookie Consent, GDPR, CCPA, Terms &amp; Conditions, Disclaimers, Cookies Policy, EULA - Stable (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: 2025-05-31 09:37:47+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
+"X-Generator: GlotPress/4.0.3\n"
+"Language: ru\n"
+"Project-Id-Version: Plugins - TermsFeed AutoTerms: Privacy Policy Generator, Cookie Consent, GDPR, CCPA, Terms &amp; Conditions, Disclaimers, Cookies Policy, EULA - Stable (latest release)\n"
+
+#: templates/pages/settings.php:39
+msgid "Advanced"
+msgstr "Дополнительно"
+
+#: includes/admin/menu.php:77
+msgid "Advanced Settings"
+msgstr "Расширенные настройки"
+
+#: includes/box/cookies-notice-box.php:106 includes/box/endorsements-box.php:82
+#: includes/box/links-box.php:22 includes/box/update-notice-box.php:133
+msgid "Background color"
+msgstr "Цвет фона"
+
+#: includes/box/cookies-notice-box.php:62 includes/box/update-notice-box.php:63
+msgid "bottom"
+msgstr "снизу"
+
+#: includes/box/links-box.php:32
+msgid "center"
+msgstr "по центру"
+
+#: includes/box/cookies-notice-box.php:124
+#: includes/box/update-notice-box.php:152
+#: includes/frontend/notice/base-notice.php:52
+msgid "Close"
+msgstr "Закрыть"
+
+#: includes/admin/page/settings-page.php:45
+msgid "Country"
+msgstr "Страна"
+
+#: templates/auto-draft.php:99 templates/auto-draft.php:123
+msgid "Create"
+msgstr "Создать"
+
+#: templates/legal-pages/admin/submit.php:3
+msgctxt "create_page"
+msgid "Create"
+msgstr "Создать"
+
+#: includes/admin/page/cookieconsent-customization.php:83
+msgid "Dark"
+msgstr "Темный"
+
+#: includes/admin/menu.php:64
+msgid "Dashboard"
+msgstr "Консоль"
+
+#: includes/admin/page/compliancekits.php:104 includes/box/box.php:62
+msgid "Disable"
+msgstr "Отключить"
+
+#: includes/admin/page/compliancekits.php:105 includes/box/box.php:72
+msgid "Disabled"
+msgstr "Отключить"
+
+#: templates/auto-draft.php:42 templates/auto-draft.php:55
+msgid "Dismiss this notice."
+msgstr "Отклонить это уведомление."
+
+#: includes/admin/page/cookieconsent-customization.php:99
+msgid "Dutch"
+msgstr "Голландский"
+
+#: includes/cpt/cpt.php:63
+msgid "Edit"
+msgstr "Изменить"
+
+#: templates/legal-pages/admin/privacy-policy.php:72
+msgid "Email address"
+msgstr "Email-адрес"
+
+#: includes/admin/page/compliancekits.php:104 includes/box/box.php:62
+msgid "Enable"
+msgstr "Включить"
+
+#: includes/admin/page/compliancekits.php:105
+#: includes/admin/page/cookieconsent-customization.php:58
+#: includes/box/box.php:72 includes/box/links-box.php:21
+#: includes/box/update-notice-box.php:57
+msgid "Enabled"
+msgstr "Включить"
+
+#: includes/api/response.php:97
+msgctxt "class Response verbose error info"
+msgid "%s, %s"
+msgstr "%s, %s"
+
+#: templates/auto-draft.php:51
+msgctxt "Agreement generation error"
+msgid "%s: %s"
+msgstr "%s: %s"
+
+#: includes/admin/page/settings-page-advanced.php:28
+msgctxt "Cache hint format"
+msgid "%s<br/>%s"
+msgstr "%s<br/>%s"
+
+#: includes/admin/page/settings-page-advanced.php:30
+msgctxt "Cache hint format"
+msgid "%s<br/>%s<br/>%s"
+msgstr "%s<br/>%s<br/>%s"
+
+#. translators: %1$s is a comma-separated list of post links, %2$s is the last
+#. post link
+#: includes/shortcode/post-links.php:27
+msgid "%1$s and %2$s"
+msgstr "%1$s и %2$s"
+
+#: includes/cpt/admin-columns.php:37
+msgid "Date"
+msgstr "Дата"
+
+#: includes/box/cookies-notice-box.php:68 includes/box/update-notice-box.php:69
+msgid "fixed"
+msgstr "зафиксировать"
+
+#: includes/box/cookies-notice-box.php:107 includes/box/endorsements-box.php:83
+#: includes/box/links-box.php:23 includes/box/update-notice-box.php:134
+msgid "Font"
+msgstr "Шрифт"
+
+#: includes/box/cookies-notice-box.php:109 includes/box/endorsements-box.php:85
+#: includes/box/links-box.php:25 includes/box/update-notice-box.php:136
+msgid "Font size"
+msgstr "Размер шрифта"
+
+#: templates/pages/settings.php:35
+msgid "General"
+msgstr "Общие"
+
+#: includes/admin/menu.php:69
+msgid "General Settings"
+msgstr "Общие настройки"
+
+#: includes/admin/page/cookieconsent-customization.php:92
+msgid "German"
+msgstr "Немецкий"
+
+#: templates/legal-pages/admin/privacy-policy.php:101
+msgid "Google Analytics"
+msgstr "Google Analytics"
+
+#: includes/admin/page/cookieconsent-customization.php:109
+msgid "Greek"
+msgstr "Греческий"
+
+#: includes/admin/menu.php:65
+msgid "Help"
+msgstr "Помощь"
+
+#: includes/box/links-box.php:34
+msgid "left"
+msgstr "cлева"
+
+#: includes/admin/page/cookieconsent-customization.php:82
+msgid "Light"
+msgstr "Светлый"
+
+#: includes/box/cookies-notice-box.php:112 includes/box/endorsements-box.php:88
+#: includes/box/links-box.php:36 includes/box/update-notice-box.php:139
+msgid "Links color"
+msgstr "Цвет ссылок"
+
+#: includes/box/cookies-notice-box.php:87 includes/box/update-notice-box.php:96
+msgid "Message"
+msgstr "Сообщение"
+
+#: includes/cpt/admin-columns.php:66
+msgctxt "Legal pages list"
+msgid "N/A"
+msgstr "Н/Д"
+
+#: includes/admin/page/legacy-settings.php:54
+msgid "Name"
+msgstr "Имя"
+
+#: includes/admin/form/controls.php:9
+#: templates/legal-pages/admin/cookies-policy.php:73
+#: templates/legal-pages/admin/cookies-policy.php:85
+#: templates/legal-pages/admin/cookies-policy.php:97
+#: templates/legal-pages/admin/privacy-policy.php:89
+#: templates/legal-pages/admin/privacy-policy.php:141
+#: templates/legal-pages/admin/privacy-policy.php:150
+#: templates/legal-pages/admin/privacy-policy.php:159
+#: templates/legal-pages/admin/terms-and-conditions.php:73
+#: templates/legal-pages/admin/terms-and-conditions.php:85
+#: templates/legal-pages/admin/terms-and-conditions.php:127
+#: templates/legal-pages/admin/terms-and-conditions.php:139
+msgid "No"
+msgstr "Нет"
+
+#: includes/admin/action/send-message.php:22
+msgid "none"
+msgstr "отсутствует"
+
+#: includes/frontend/widget.php:108
+msgctxt "widget"
+msgid "Page title"
+msgstr "Название страницы"
+
+#: templates/legal-pages/admin/privacy-policy.php:74
+msgid "Phone number"
+msgstr "Номер телефона"
+
+#: includes/legal-pages/conf.php:25 includes/legal-pages/conf.php:47
+#: includes/legal-pages/conf.php:50
+msgid "Privacy Policy"
+msgstr "Политика конфиденциальности"
+
+#: includes/box/links-box.php:33
+msgid "right"
+msgstr "справа"
+
+#: templates/options/box-page.php:21
+#: templates/pages/_shared/cookie-consent-footer.php:11
+msgid "Save Changes"
+msgstr "Сохраните изменения"
+
+#: templates/pages/help.php:62
+msgid "Send us a message"
+msgstr "Отправьте нам сообщение"
+
+#: includes/admin/menu.php:70
+msgid "Settings"
+msgstr "Настройки"
+
+#: includes/cpt/admin-columns.php:35
+msgid "Shortcode"
+msgstr "Шорткод"
+
+#: includes/frontend/widget.php:103
+msgctxt "widget"
+msgid "Sort by:"
+msgstr "Сортировать по:"
+
+#: includes/admin/page/settings-page.php:56
+msgid "State"
+msgstr "Область"
+
+#: includes/cpt/admin-columns.php:34
+msgid "Status"
+msgstr "Статус"
+
+#. Author of the plugin
+#: auto-terms-of-service-privacy-policy.php includes/cpt/cpt.php:73
+msgid "TermsFeed"
+msgstr "TermsFeed"
+
+#. Plugin Name of the plugin
+#: auto-terms-of-service-privacy-policy.php
+msgid "TermsFeed AutoTerms"
+msgstr "TermsFeed AutoTerms"
+
+#: includes/box/links-box.php:28
+msgid "Text alignment"
+msgstr "Выравнивание текста"
+
+#: includes/box/cookies-notice-box.php:111 includes/box/endorsements-box.php:87
+#: includes/box/links-box.php:27 includes/box/update-notice-box.php:138
+msgid "Text color"
+msgstr "Цвет текста"
+
+#: includes/box/update-notice-box.php:36
+msgid "title"
+msgstr "название"
+
+#: includes/frontend/widget.php:96
+msgctxt "widget"
+msgid "Title:"
+msgstr "Название:"
+
+#: includes/box/cookies-notice-box.php:61 includes/box/update-notice-box.php:62
+msgid "top"
+msgstr "сверху"
+
+#: includes/api/response.php:40
+msgid "unknown"
+msgstr "неизвестная"
+
+#: includes/cpt/cpt.php:66
+msgid "View"
+msgstr "Посмотреть"
+
+#. Plugin URI of the plugin
+#. Author URI of the plugin
+#: auto-terms-of-service-privacy-policy.php
+msgid "https://www.termsfeed.com"
+msgstr "https://www.termsfeed.com"

@@ -1,0 +1,201 @@
+/* ============================================================
+   SKINFORGE — ticker.css  v2
+   Inline strip (position:relative, NOT fixed).
+   Placed between Categories and Trending sections.
+   No header offset, no z-index headaches.
+   ============================================================ */
+
+/* ── Strip ─────────────────────────────────────────────────── */
+.skin-ticker--inline {
+  position: relative;
+  width: 100%;
+  height: 110px;
+  background: #0a0a0c;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ── Live label ─────────────────────────────────────────────── */
+.skin-ticker__label {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 64px;
+  height: 100%;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+}
+.skin-ticker__dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #bef970;
+  box-shadow: 0 0 8px #bef970, 0 0 20px rgba(190,249,112,0.4);
+  animation: tickerDotPulse 1.6s ease-in-out infinite;
+}
+@keyframes tickerDotPulse {
+  0%,100% { opacity:1; transform:scale(1); }
+  50%     { opacity:.4; transform:scale(.7); }
+}
+.skin-ticker__live {
+  font-family: var(--font-body, 'Outfit', sans-serif);
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.38);
+}
+
+/* ── Track viewport ─────────────────────────────────────────── */
+.skin-ticker__viewport {
+  flex: 1;
+  overflow: hidden;
+  height: 100%;
+  position: relative;
+  /* soft fade edges */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, black 5%, black 95%, transparent 100%);
+}
+.skin-ticker__track {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  height: 100%;
+  will-change: transform;
+}
+
+/* ── Compact ticker card ─────────────────────────────────────── */
+.ticker-card {
+  flex-shrink: 0;
+  width: 124px;
+  height: 86px;
+  position: relative;
+  padding: 1px;
+  cursor: pointer;
+  box-shadow: none;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.ticker-card:hover {
+  transform: translateY(-3px) scale(1.04);
+  z-index: 2;
+}
+
+/* Dark inner surface */
+.ticker-card::before {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+}
+
+/* Rarity gradient borders — reuse product-card colors */
+.ticker-card.card-bg--rare      { background: linear-gradient(135deg,#4B69FF 0%,rgba(75,105,255,0) 55%); }
+.ticker-card.card-bg--ancient   { background: linear-gradient(135deg,#EB4B4B 0%,rgba(235,75,75,0) 55%);  }
+.ticker-card.card-bg--legendary { background: linear-gradient(135deg,#8847FF 0%,rgba(136,71,255,0) 55%); }
+.ticker-card.card-bg--common    { background: linear-gradient(135deg,#B0C3D9 0%,rgba(176,195,217,0) 55%);}
+.ticker-card.card-bg--uncommon  { background: linear-gradient(135deg,#5E98D9 0%,rgba(94,152,217,0) 55%); }
+.ticker-card.card-bg--exceedingly { background: linear-gradient(135deg,#D32CE6 0%,rgba(211,44,230,0) 55%);}
+.ticker-card.card-bg--immortal  { background: linear-gradient(135deg,#E4AE39 0%,rgba(228,174,57,0) 55%);  }
+
+.ticker-card.card-bg--rare::before      { background: #0d1220; }
+.ticker-card.card-bg--ancient::before   { background: #1a0808; }
+.ticker-card.card-bg--legendary::before { background: #100d1a; }
+.ticker-card.card-bg--common::before    { background: #0e1216; }
+.ticker-card.card-bg--uncommon::before  { background: #0a1116; }
+.ticker-card.card-bg--exceedingly::before { background: #160818; }
+.ticker-card.card-bg--immortal::before  { background: #1a1204; }
+
+/* Hover glow */
+.ticker-card.card-bg--rare:hover      { box-shadow: 0 4px 20px rgba(75,105,255,.4); }
+.ticker-card.card-bg--ancient:hover   { box-shadow: 0 4px 20px rgba(235,75,75,.4); }
+.ticker-card.card-bg--legendary:hover { box-shadow: 0 4px 20px rgba(136,71,255,.4); }
+.ticker-card.card-bg--common:hover    { box-shadow: 0 4px 20px rgba(176,195,217,.25); }
+.ticker-card.card-bg--uncommon:hover  { box-shadow: 0 4px 20px rgba(94,152,217,.4); }
+.ticker-card.card-bg--exceedingly:hover { box-shadow: 0 4px 20px rgba(211,44,230,.4); }
+.ticker-card.card-bg--immortal:hover  { box-shadow: 0 4px 20px rgba(228,174,57,.4); }
+
+/* Card content */
+.ticker-card__inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 6px 8px;
+}
+.ticker-card__img-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+}
+/* Rarity glow spot */
+.ticker-card__img-wrap::before {
+  content: '';
+  position: absolute;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  filter: blur(18px);
+  opacity: .45;
+  pointer-events: none;
+}
+.ticker-card.card-bg--rare .ticker-card__img-wrap::before      { background:rgba(75,105,255,.9); }
+.ticker-card.card-bg--ancient .ticker-card__img-wrap::before   { background:rgba(235,75,75,.9); }
+.ticker-card.card-bg--legendary .ticker-card__img-wrap::before { background:rgba(136,71,255,.9); }
+.ticker-card.card-bg--common .ticker-card__img-wrap::before    { background:rgba(176,195,217,.7); }
+.ticker-card.card-bg--uncommon .ticker-card__img-wrap::before  { background:rgba(94,152,217,.9); }
+.ticker-card.card-bg--exceedingly .ticker-card__img-wrap::before { background:rgba(211,44,230,.9); }
+.ticker-card.card-bg--immortal .ticker-card__img-wrap::before  { background:rgba(228,174,57,.9); }
+
+.ticker-card__img {
+  max-width: 88%;
+  max-height: 46px;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 2px 8px rgba(0,0,0,.6));
+  transition: transform .25s ease;
+}
+.ticker-card:hover .ticker-card__img {
+  transform: scale(1.1) rotate(-4deg);
+}
+.ticker-card__name {
+  font-family: var(--font-body, 'Outfit', sans-serif);
+  font-weight: 500;
+  font-size: 9.5px;
+  color: rgba(255,255,255,0.72);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  line-height: 1.2;
+}
+
+/* New card slide-in */
+@keyframes tickerCardIn {
+  from { opacity:0; transform:translateX(28px) scale(.88); }
+  to   { opacity:1; transform:translateX(0) scale(1); }
+}
+.ticker-card--new {
+  animation: tickerCardIn .4s cubic-bezier(0.22,1,0.36,1) both;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .skin-ticker--inline { height: 92px; }
+  .ticker-card { width: 106px; height: 74px; }
+  .ticker-card__img { max-height: 38px; }
+  .skin-ticker__label { width: 52px; }
+}

@@ -1,0 +1,1132 @@
+/* ============================================================
+   CHECKOUT — Cyberskins design (front-page style)
+   Visual override only. Styles the NATIVE WooCommerce checkout
+   markup (billing/shipping fields, coupon, order review, payment
+   methods, Place order). No payment logic touched.
+
+   Tokens (global): layout.css → --cs-*, style.css → --header-h.
+   Buttons: .btn-cs / .btn-cs-ghost (about.css, global).
+   Fonts: Barlow Condensed (display/UI), Manrope (body), Rajdhani (buttons).
+   ============================================================ */
+
+:root {
+  --co-bg-0:    var(--cs-bg-0, #080A0E);
+  --co-bg-1:    var(--cs-bg-1, #0B0D12);
+  --co-card:    var(--cs-bg-card, #0D1018);
+  --co-red:     var(--cs-red, #F5222D);
+  --co-orange:  var(--cs-orange, #FF6B00);
+  --co-txt:     var(--cs-txt, #F0F2F8);
+  --co-txt2:    var(--cs-txt2, #8B8F9A);
+  --co-txt3:    var(--cs-txt3, #4A4E5A);
+  --co-bdr:     var(--cs-bdr, rgba(255, 255, 255, 0.07));
+  --co-bdr2:    var(--cs-bdr2, rgba(255, 255, 255, 0.13));
+  --co-field:   rgba(255, 255, 255, 0.035);
+  --co-field-fc: rgba(255, 255, 255, 0.06);
+  --co-clip:    polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+}
+
+/* ── Page background + film grain / scanline (front-page feel) ── */
+body.custom-checkout-active {
+  background: var(--co-bg-0);
+  color: var(--co-txt);
+  font-family: 'Manrope', system-ui, sans-serif;
+}
+body.custom-checkout-active::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+}
+body.custom-checkout-active::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 0, 0, 0.03) 2px, rgba(0, 0, 0, 0.03) 4px);
+}
+
+
+/* ══════════════════════════════════════════════
+   COMPACT HERO  (About Us style — no label, no 100vh)
+   ══════════════════════════════════════════════ */
+.co-hero {
+  position: relative;
+  background: var(--co-bg-0);
+  padding-top: calc(var(--header-h, 80px) + 64px);
+  padding-bottom: 56px;
+  overflow: hidden;
+  text-align: center;
+  z-index: 1;
+}
+.co-hero::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 700px; height: 420px;
+  background: radial-gradient(ellipse at top, rgba(245, 34, 45, 0.12) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+.co-hero__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.co-hero__heading {
+  font-family: 'Barlow Condensed', 'Rajdhani', sans-serif;
+  font-weight: 800;
+  font-size: clamp(44px, 6.5vw, 80px);
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--co-txt);
+  margin: 0 0 22px;
+}
+.co-hero__heading em {
+  color: var(--co-red);
+  font-style: normal;
+}
+.co-hero__text {
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--co-txt2);
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+
+/* ══════════════════════════════════════════════
+   WRAPPER + 2-COLUMN GRID
+   ══════════════════════════════════════════════ */
+.co-wrap {
+  position: relative;
+  z-index: 1;
+  background: var(--co-bg-0);
+  padding-bottom: 96px;
+}
+
+.co-grid {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 28px;
+  align-items: start;
+}
+
+.co-col--form { min-width: 0; }
+
+/* billing + shipping stack vertically inside the left column */
+#customer_details.col2-set,
+.co-col--form .col2-set {
+  display: block;
+}
+.co-col--form .col-1,
+.co-col--form .col-2 { width: 100%; }
+
+
+/* ══════════════════════════════════════════════
+   SECTION CARDS  (billing / shipping / additional)
+   ══════════════════════════════════════════════ */
+.woocommerce-billing-fields,
+.woocommerce-shipping-fields,
+.woocommerce-additional-fields,
+.woocommerce-account-fields {
+  background: var(--co-card);
+  border: 1px solid var(--co-bdr);
+  padding: 28px;
+  margin-bottom: 20px;
+  position: relative;
+}
+/* top red accent line */
+.woocommerce-billing-fields::before,
+.woocommerce-additional-fields::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--co-red), var(--co-orange), transparent);
+}
+.woocommerce-shipping-fields:empty,
+.woocommerce-additional-fields:empty { display: none; }
+
+.woocommerce-billing-fields h3,
+.woocommerce-shipping-fields h3,
+.woocommerce-additional-fields h3,
+.woocommerce-billing-fields > h3,
+#ship-to-different-address {
+  font-family: 'Barlow Condensed', 'Rajdhani', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--co-txt);
+  line-height: 1;
+  margin: 0 0 22px;
+}
+#ship-to-different-address label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+
+/* ══════════════════════════════════════════════
+   FORM FIELDS
+   ══════════════════════════════════════════════ */
+.woocommerce-checkout .form-row {
+  display: block;
+  margin: 0 0 18px;
+  padding: 0;
+}
+.woocommerce-checkout .form-row:last-child { margin-bottom: 0; }
+
+/* two-up rows (first/last name) */
+.woocommerce-checkout .form-row-first { width: 49%; float: left; margin-right: 2%; }
+.woocommerce-checkout .form-row-last  { width: 49%; float: right; }
+.woocommerce-checkout .form-row-wide  { clear: both; }
+.woocommerce-billing-fields__field-wrapper::after,
+.woocommerce-shipping-fields__field-wrapper::after { content: ''; display: table; clear: both; }
+
+.woocommerce-checkout .form-row label {
+  display: block;
+  font-family: 'Manrope', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--co-txt2);
+  margin-bottom: 8px;
+}
+.woocommerce-checkout .form-row label .required,
+.woocommerce-checkout .form-row label abbr.required {
+  color: var(--co-red);
+  border: none;
+  text-decoration: none;
+  margin-left: 3px;
+}
+.woocommerce-checkout .form-row label .optional { color: var(--co-txt3); }
+
+.woocommerce-checkout .woocommerce-input-wrapper { display: block; width: 100%; }
+
+/* ── INPUTS — cyber field with animated left accent bar + glow ──
+   States covered: default · hover · focus · filled · autofill ·
+   disabled / readonly · invalid · validated. */
+.woocommerce-checkout .input-text,
+.woocommerce-checkout input[type="text"],
+.woocommerce-checkout input[type="email"],
+.woocommerce-checkout input[type="tel"],
+.woocommerce-checkout input[type="password"],
+.woocommerce-checkout input[type="number"],
+.woocommerce-checkout select,
+.woocommerce-checkout textarea {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  color: var(--co-txt);
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--co-bdr2);
+  border-radius: 0;
+  background-color: var(--co-field);
+  /* faint diagonal sheen keeps the field from looking flat */
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, transparent 42%);
+  /* inset left bar (transparent until hover/focus) + soft inner depth */
+  box-shadow: inset 2px 0 0 transparent, inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
+}
+.woocommerce-checkout textarea {
+  height: auto;
+  min-height: 100px;
+  padding: 14px 16px;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+/* placeholder */
+.woocommerce-checkout .input-text::placeholder,
+.woocommerce-checkout textarea::placeholder {
+  color: var(--co-txt3);
+  opacity: 1;
+}
+
+/* hover — brighten edge + hint the red left bar */
+.woocommerce-checkout .input-text:hover,
+.woocommerce-checkout input[type="text"]:hover,
+.woocommerce-checkout input[type="email"]:hover,
+.woocommerce-checkout input[type="tel"]:hover,
+.woocommerce-checkout input[type="password"]:hover,
+.woocommerce-checkout input[type="number"]:hover,
+.woocommerce-checkout select:hover,
+.woocommerce-checkout textarea:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow: inset 2px 0 0 rgba(245, 34, 45, 0.45), inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* focus — full red bar, glow halo, lifted field */
+.woocommerce-checkout .input-text:focus,
+.woocommerce-checkout input:focus,
+.woocommerce-checkout select:focus,
+.woocommerce-checkout textarea:focus {
+  border-color: var(--co-red);
+  background-color: var(--co-field-fc);
+  color: #fff;
+  box-shadow:
+    inset 3px 0 0 var(--co-red),
+    0 0 0 1px rgba(245, 34, 45, 0.30),
+    0 6px 22px rgba(245, 34, 45, 0.16),
+    0 0 26px rgba(245, 34, 45, 0.10);
+}
+.woocommerce-checkout .input-text:focus::placeholder,
+.woocommerce-checkout textarea:focus::placeholder { color: var(--co-txt2); }
+
+/* filled — keep a subtle persistent left bar so done fields read as "set" */
+.woocommerce-checkout .input-text:not(:placeholder-shown):not(:focus),
+.woocommerce-checkout textarea:not(:placeholder-shown):not(:focus) {
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: inset 2px 0 0 rgba(255, 255, 255, 0.18), inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+/* Chrome/Edge autofill — force dark field instead of pale yellow */
+.woocommerce-checkout input:-webkit-autofill,
+.woocommerce-checkout input:-webkit-autofill:hover,
+.woocommerce-checkout input:-webkit-autofill:focus,
+.woocommerce-checkout textarea:-webkit-autofill,
+.woocommerce-checkout select:-webkit-autofill {
+  -webkit-text-fill-color: var(--co-txt);
+  caret-color: var(--co-txt);
+  -webkit-box-shadow: inset 2px 0 0 rgba(245, 34, 45, 0.5), 0 0 0 1000px #14171f inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* disabled / readonly */
+.woocommerce-checkout .input-text:disabled,
+.woocommerce-checkout input:disabled,
+.woocommerce-checkout select:disabled,
+.woocommerce-checkout textarea:disabled,
+.woocommerce-checkout .input-text[readonly] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  border-style: dashed;
+  background-image: none;
+  box-shadow: none;
+}
+
+/* native select arrow + caret colour */
+.woocommerce-checkout select {
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, transparent 42%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238B8F9A' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat;
+  background-position: 0 0, right 16px center;
+  padding-right: 40px;
+  cursor: pointer;
+}
+.woocommerce-checkout select:focus {
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, transparent 42%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23F5222D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+}
+
+/* Native <select>: the field background was semi-transparent, so the open
+   dropdown / option list rendered with no readable background. Force a SOLID
+   dark surface on the control and its options (incl. focus/open state). */
+.woocommerce-checkout select,
+.woocommerce-checkout select:focus,
+.woocommerce-checkout select:active {
+  background-color: #14171f !important;
+}
+.woocommerce-checkout select option,
+.woocommerce-checkout select optgroup {
+  background-color: #14171f !important;
+  color: var(--co-txt) !important;
+}
+.woocommerce-checkout select option:checked,
+.woocommerce-checkout select option:hover,
+.woocommerce-checkout select option:focus {
+  background-color: rgba(245, 34, 45, 0.22) !important;
+  color: #fff !important;
+}
+
+/* ── INVALID — red bar + faint red wash + red label ── */
+.woocommerce-checkout .woocommerce-invalid input.input-text,
+.woocommerce-checkout .woocommerce-invalid input[type="text"],
+.woocommerce-checkout .woocommerce-invalid input[type="email"],
+.woocommerce-checkout .woocommerce-invalid input[type="tel"],
+.woocommerce-checkout .woocommerce-invalid select,
+.woocommerce-checkout .woocommerce-invalid textarea {
+  border-color: var(--co-red);
+  background-color: rgba(245, 34, 45, 0.05);
+  box-shadow: inset 3px 0 0 var(--co-red), 0 0 16px rgba(245, 34, 45, 0.12);
+}
+.woocommerce-checkout .woocommerce-invalid .select2-container .select2-selection {
+  border-color: var(--co-red);
+  box-shadow: inset 3px 0 0 var(--co-red);
+}
+.woocommerce-checkout .form-row.woocommerce-invalid label { color: var(--co-red); }
+
+/* ── VALIDATED — calm green left bar as a "done" cue ── */
+.woocommerce-checkout .woocommerce-validated input.input-text,
+.woocommerce-checkout .woocommerce-validated input[type="text"],
+.woocommerce-checkout .woocommerce-validated input[type="email"],
+.woocommerce-checkout .woocommerce-validated input[type="tel"],
+.woocommerce-checkout .woocommerce-validated select,
+.woocommerce-checkout .woocommerce-validated textarea {
+  border-color: rgba(46, 197, 122, 0.5);
+  box-shadow: inset 3px 0 0 #2ec57a, inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.woocommerce-checkout .woocommerce-validated .select2-container .select2-selection {
+  border-color: rgba(46, 197, 122, 0.5);
+  box-shadow: inset 3px 0 0 #2ec57a;
+}
+
+
+/* ── select2 (country / state dropdowns) ── */
+.woocommerce-checkout .select2-container { width: 100% !important; }
+.woocommerce-checkout .select2-container--default .select2-selection--single {
+  height: 52px;
+  background-color: var(--co-field);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, transparent 42%);
+  border: 1px solid var(--co-bdr2);
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  box-shadow: inset 2px 0 0 transparent, inset 0 1px 2px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+.woocommerce-checkout .select2-container--default .select2-selection--single:hover {
+  border-color: rgba(255, 255, 255, 0.26);
+  box-shadow: inset 2px 0 0 rgba(245, 34, 45, 0.45), inset 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+.woocommerce-checkout .select2-container--default .select2-selection--single .select2-selection__rendered {
+  color: var(--co-txt);
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  line-height: 50px;
+  padding-left: 16px;
+}
+.woocommerce-checkout .select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 50px;
+  right: 12px;
+}
+.woocommerce-checkout .select2-container--default .select2-selection--single .select2-selection__arrow b {
+  border-color: var(--co-txt2) transparent transparent;
+}
+.woocommerce-checkout .select2-container--default.select2-container--open .select2-selection--single,
+.woocommerce-checkout .select2-container--default.select2-container--focus .select2-selection--single {
+  border-color: var(--co-red);
+  background-color: var(--co-field-fc);
+  box-shadow:
+    inset 3px 0 0 var(--co-red),
+    0 0 0 1px rgba(245, 34, 45, 0.30),
+    0 6px 22px rgba(245, 34, 45, 0.16);
+}
+.woocommerce-checkout .select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
+  border-color: transparent transparent var(--co-txt2);
+}
+/* ── select2 dropdown panel (rendered at <body> root — global, dark theme) ──
+   These selectors are intentionally NOT scoped to .woocommerce-checkout because
+   the open dropdown is appended to <body>. Literal colors + !important so they
+   beat woodmart's select2 styling (which paints the highlighted option solid red
+   via --wd-primary-color). */
+.select2-dropdown,
+.select2-container--default .select2-dropdown {
+  background: #0D1018 !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  border-radius: 0 !important;
+  color: #F0F2F8 !important;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55) !important;
+}
+.select2-search--dropdown .select2-search__field {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  color: #F0F2F8 !important;
+  border-radius: 0 !important;
+  outline: none !important;
+  font-family: 'Manrope', sans-serif;
+  height: 38px;
+  padding: 0 12px;
+}
+.select2-results__options {
+  /* themed scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245,34,45,0.6) rgba(255,255,255,0.05);
+}
+.select2-results__options::-webkit-scrollbar { width: 8px; }
+.select2-results__options::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); }
+.select2-results__options::-webkit-scrollbar-thumb { background: rgba(245,34,45,0.55); border-radius: 0; }
+.select2-results__options::-webkit-scrollbar-thumb:hover { background: var(--cs-red, #F5222D); }
+
+.select2-container--default .select2-results__option {
+  color: #B7BCC8 !important;
+  background: transparent !important;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  padding: 9px 14px;
+}
+/* Hovered/keyboard-highlighted option — subtle red, NOT a solid red bar */
+.select2-container--default .select2-results__option--highlighted,
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background: rgba(245, 34, 45, 0.16) !important;
+  color: #FFFFFF !important;
+}
+/* Currently selected option — left red marker */
+.select2-container--default .select2-results__option[aria-selected="true"],
+.select2-container--default .select2-results__option--selected {
+  background: rgba(255, 255, 255, 0.04) !important;
+  color: #F0F2F8 !important;
+  box-shadow: inset 3px 0 0 var(--cs-red, #F5222D);
+}
+
+
+/* ── custom checkboxes (create account, ship to different, terms) ── */
+body.custom-checkout-active input[type="checkbox"],
+body.custom-checkout-active .input-checkbox {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 19px;
+  height: 19px;
+  min-width: 19px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--co-bdr2);
+  background: var(--co-field);
+  border-radius: 0;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  vertical-align: middle;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+body.custom-checkout-active input[type="checkbox"]:hover { border-color: rgba(255, 255, 255, 0.3); }
+body.custom-checkout-active input[type="checkbox"]:checked {
+  background: linear-gradient(135deg, var(--co-red), var(--co-orange));
+  border-color: var(--co-red);
+  box-shadow: 0 0 14px rgba(245, 34, 45, 0.35);
+}
+body.custom-checkout-active input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid #fff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+body.custom-checkout-active input[type="checkbox"]:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(245, 34, 45, 0.4);
+}
+
+/* checkbox label rows (terms, create-account, ship-to-different) */
+.woocommerce-form__label-for-checkbox,
+.woocommerce-terms-and-conditions-checkbox-text,
+.woocommerce-checkout label.checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  color: var(--co-txt2);
+  line-height: 1.5;
+  cursor: pointer;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  margin-top: 8px;
+}
+.woocommerce-form__label-for-checkbox input,
+.woocommerce-checkout label.checkbox input { margin-top: 1px; }
+
+
+/* ══════════════════════════════════════════════
+   ORDER REVIEW CARD  (right column, sticky)
+   ══════════════════════════════════════════════ */
+.co-col--review {
+  position: sticky;
+  top: calc(var(--header-h, 80px) + 24px);
+}
+.co-review-card {
+  background: var(--co-card);
+  border: 1px solid var(--co-bdr);
+  padding: 26px 24px;
+  position: relative;
+}
+.co-review-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--co-red), var(--co-orange), transparent);
+}
+.co-review-heading {
+  font-family: 'Barlow Condensed', 'Rajdhani', sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--co-txt);
+  line-height: 1;
+  margin: 0 0 20px;
+}
+
+/* order table */
+.woocommerce-checkout-review-order-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: none;
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+}
+.woocommerce-checkout-review-order-table thead { display: none; }
+.woocommerce-checkout-review-order-table th,
+.woocommerce-checkout-review-order-table td {
+  border: none;
+  padding: 12px 0;
+  background: transparent;
+  vertical-align: top;
+}
+.woocommerce-checkout-review-order-table tbody tr { border-bottom: 1px solid var(--co-bdr); }
+
+.woocommerce-checkout-review-order-table .product-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--co-txt);
+  line-height: 1.4;
+}
+.woocommerce-checkout-review-order-table .product-name .product-quantity {
+  display: inline-block;
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--co-red);
+}
+.woocommerce-checkout-review-order-table .product-name dl.variation,
+.woocommerce-checkout-review-order-table .product-name .wc-item-meta {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: var(--co-txt3);
+}
+.woocommerce-checkout-review-order-table .product-total {
+  text-align: right;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--co-txt);
+  white-space: nowrap;
+}
+
+/* subtotal / fees / shipping rows */
+.woocommerce-checkout-review-order-table tfoot th,
+.woocommerce-checkout-review-order-table tfoot td {
+  padding: 12px 0;
+  font-size: 13px;
+}
+.woocommerce-checkout-review-order-table tfoot tr { border-top: 1px solid var(--co-bdr); }
+.woocommerce-checkout-review-order-table tfoot th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--co-txt2);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11px;
+}
+.woocommerce-checkout-review-order-table tfoot td {
+  text-align: right;
+  color: var(--co-txt);
+  font-weight: 600;
+}
+.woocommerce-checkout-review-order-table .cart-discount td { color: var(--co-orange); }
+
+/* grand total */
+.woocommerce-checkout-review-order-table tfoot tr.order-total th {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--co-txt);
+  vertical-align: middle;
+}
+.woocommerce-checkout-review-order-table tfoot tr.order-total td,
+.woocommerce-checkout-review-order-table tfoot tr.order-total .amount {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--co-red);
+}
+.woocommerce-checkout-review-order-table tfoot tr.order-total {
+  border-top: 1px solid var(--co-bdr2);
+}
+.woocommerce-checkout-review-order-table tfoot tr.order-total .includes_tax,
+.woocommerce-checkout-review-order-table tfoot small { color: var(--co-txt3); font-weight: 400; }
+
+
+/* ══════════════════════════════════════════════
+   PAYMENT METHODS
+   ══════════════════════════════════════════════ */
+#payment.woocommerce-checkout-payment {
+  background: transparent;
+  border-radius: 0;
+  margin-top: 22px;
+}
+#payment ul.payment_methods {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 6px;
+  border: none;
+}
+#payment ul.payment_methods li.wc_payment_method {
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+}
+#payment ul.payment_methods li.wc_payment_method > label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 16px;
+  background: var(--co-field);
+  border: 1px solid var(--co-bdr2);
+  color: var(--co-txt);
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+#payment ul.payment_methods li.wc_payment_method > label:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+#payment ul.payment_methods li.wc_payment_method input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--co-red);
+  margin: 0;
+  flex-shrink: 0;
+}
+/* selected method label highlight */
+#payment ul.payment_methods li.wc_payment_method input[type="radio"]:checked + label {
+  border-color: var(--co-red);
+  background: rgba(245, 34, 45, 0.06);
+}
+#payment ul.payment_methods li.wc_payment_method img {
+  max-height: 24px;
+  margin-left: auto;
+  width: auto;
+}
+#payment div.payment_box {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--co-bdr);
+  color: var(--co-txt2);
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  padding: 16px;
+  margin: -2px 0 10px;
+  border-radius: 0;
+}
+#payment div.payment_box::before { display: none; }
+#payment div.payment_box p { margin: 0 0 8px; }
+#payment div.payment_box p:last-child { margin-bottom: 0; }
+#payment div.payment_box a { color: var(--co-red); text-decoration: none; }
+
+
+/* ── terms + privacy ── */
+.woocommerce-terms-and-conditions-wrapper {
+  margin: 18px 0;
+  font-size: 13px;
+  color: var(--co-txt2);
+}
+.woocommerce-terms-and-conditions-wrapper .woocommerce-privacy-policy-text p {
+  font-size: 12px;
+  color: var(--co-txt3);
+  line-height: 1.6;
+  margin: 0 0 12px;
+}
+.woocommerce-terms-and-conditions {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--co-bdr);
+  padding: 14px;
+  font-size: 12px;
+  color: var(--co-txt2);
+}
+.validate-required .woocommerce-terms-and-conditions-checkbox-text { color: var(--co-txt2); }
+.woocommerce-terms-and-conditions-checkbox-text a { color: var(--co-red); text-decoration: none; }
+
+
+/* ══════════════════════════════════════════════
+   PLACE ORDER BUTTON  (front-page primary button)
+   ══════════════════════════════════════════════ */
+#payment .form-row.place-order {
+  padding: 6px 0 0;
+  margin: 0;
+}
+#place_order,
+.woocommerce-checkout #payment #place_order {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 32px;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, var(--co-red), var(--co-orange));
+  border: none;
+  border-radius: 0;
+  clip-path: var(--co-clip);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-shadow: none;
+  box-shadow: none;
+  transition: box-shadow 0.3s ease, transform 0.15s ease;
+}
+#place_order::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -80%;
+  width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.5s ease;
+}
+#place_order:hover {
+  box-shadow: 0 8px 40px rgba(245, 34, 45, 0.5), 0 0 60px rgba(255, 107, 0, 0.2);
+  transform: translateY(-2px);
+  color: #fff;
+}
+#place_order:hover::after { left: 130%; }
+#place_order:active { transform: translateY(1px); }
+
+
+/* ══════════════════════════════════════════════
+   COUPON FORM
+   ══════════════════════════════════════════════ */
+.woocommerce-form-coupon-toggle { margin-bottom: 20px; }
+.woocommerce-form-coupon-toggle .woocommerce-info {
+  background: var(--co-card);
+  border: 1px solid var(--co-bdr);
+  border-left: 2px solid var(--co-red);
+  color: var(--co-txt2);
+  font-size: 13px;
+  padding: 14px 18px;
+  margin: 0;
+}
+.woocommerce-form-coupon-toggle .woocommerce-info a,
+.woocommerce-form-coupon-toggle .showcoupon {
+  color: var(--co-red);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.checkout_coupon.woocommerce-form-coupon {
+  background: var(--co-card);
+  border: 1px solid var(--co-bdr);
+  padding: 22px 24px;
+  margin: 0 0 24px;
+}
+.checkout_coupon.woocommerce-form-coupon p:first-child {
+  font-size: 13px;
+  color: var(--co-txt2);
+  margin: 0 0 14px;
+}
+.checkout_coupon .form-row { margin-bottom: 0; }
+.checkout_coupon .form-row-first { width: 68%; float: left; margin-right: 2%; }
+.checkout_coupon .form-row-last  { width: 30%; float: right; }
+.checkout_coupon::after { content: ''; display: table; clear: both; }
+.checkout_coupon input#coupon_code {
+  width: 100%;
+  height: 50px;
+  background: var(--co-field);
+  border: 1px solid var(--co-bdr2);
+  color: var(--co-txt);
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 16px;
+  border-radius: 0;
+  outline: none;
+}
+.checkout_coupon input#coupon_code:focus { border-color: var(--co-red); }
+.checkout_coupon button[name="apply_coupon"] {
+  width: 100%;
+  height: 50px;
+  background: transparent;
+  border: 1px solid var(--co-bdr2);
+  color: var(--co-txt);
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  clip-path: var(--co-clip);
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.checkout_coupon button[name="apply_coupon"]:hover {
+  border-color: var(--co-red);
+  color: var(--co-red);
+  background: rgba(245, 34, 45, 0.06);
+}
+
+
+/* ══════════════════════════════════════════════
+   LOGIN FORM (guest checkout)
+   ══════════════════════════════════════════════ */
+.woocommerce-form-login-toggle .woocommerce-info {
+  background: var(--co-card);
+  border: 1px solid var(--co-bdr);
+  border-left: 2px solid var(--co-red);
+  color: var(--co-txt2);
+  font-size: 13px;
+  padding: 14px 18px;
+  margin: 0 0 20px;
+}
+.woocommerce-form-login-toggle .woocommerce-info a { color: var(--co-red); text-decoration: none; font-weight: 700; }
+.woocommerce-form.woocommerce-form-login {
+  background: var(--co-card);
+  border: 1px solid var(--co-bdr);
+  padding: 24px;
+  margin: 0 0 24px;
+}
+.woocommerce-form-login .button {
+  height: 50px;
+  padding: 0 28px;
+  background: linear-gradient(135deg, var(--co-red), var(--co-orange));
+  border: none;
+  color: #fff;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  clip-path: var(--co-clip);
+  cursor: pointer;
+}
+.woocommerce-form-login .lost_password a { color: var(--co-red); text-decoration: none; }
+
+
+/* ══════════════════════════════════════════════
+   NOTICES  (errors / messages / info)
+   ══════════════════════════════════════════════ */
+.woocommerce-checkout .woocommerce-notices-wrapper { margin-bottom: 4px; }
+.woocommerce-NoticeGroup { margin-bottom: 20px; }
+
+body.custom-checkout-active .woocommerce-error,
+body.custom-checkout-active .woocommerce-message,
+body.custom-checkout-active .woocommerce-info {
+  list-style: none;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  padding: 14px 18px 14px 22px;
+  margin: 0 0 16px;
+  border-radius: 0;
+  background: var(--co-card);
+  border: 1px solid var(--co-bdr2);
+  position: relative;
+  overflow: hidden;
+}
+/* kill WooCommerce's icon-font ::before (renders as tofu when WC CSS is dequeued) */
+body.custom-checkout-active .woocommerce-error::before,
+body.custom-checkout-active .woocommerce-message::before,
+body.custom-checkout-active .woocommerce-info::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin: 0;
+  padding: 0;
+  font-family: inherit;
+  background: var(--co-red);
+  color: transparent;
+  border: none;
+}
+body.custom-checkout-active .woocommerce-error {
+  color: #ffd2d4;
+  background: rgba(245, 34, 45, 0.07);
+  border-color: rgba(245, 34, 45, 0.3);
+}
+body.custom-checkout-active .woocommerce-error::before { background: var(--co-red); }
+body.custom-checkout-active .woocommerce-error li { margin: 0; padding: 2px 0; list-style: none; }
+body.custom-checkout-active .woocommerce-message {
+  color: #cdeedd;
+  background: rgba(46, 197, 122, 0.06);
+}
+body.custom-checkout-active .woocommerce-message::before { background: #2ec57a; }
+body.custom-checkout-active .woocommerce-info {
+  color: var(--co-txt2);
+}
+body.custom-checkout-active .woocommerce-info::before { background: var(--co-orange); }
+body.custom-checkout-active .woocommerce-error a,
+body.custom-checkout-active .woocommerce-message a,
+body.custom-checkout-active .woocommerce-info a { color: var(--co-red); text-decoration: none; font-weight: 600; }
+/* a button sometimes sits inside an info notice (e.g. order again) */
+body.custom-checkout-active .woocommerce-info .button { float: right; }
+
+.woocommerce-must-login,
+.co-must-login {
+  color: var(--co-txt2);
+  font-size: 15px;
+  text-align: center;
+  padding: 40px 0;
+}
+
+/* AJAX processing overlay */
+.woocommerce-checkout.processing { opacity: 0.85; }
+.blockUI.blockOverlay { background: var(--co-bg-0) !important; opacity: 0.6 !important; }
+
+
+/* ══════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════ */
+@media (max-width: 980px) {
+  .co-grid { grid-template-columns: 1fr; }
+  /* mobile flow: fill the form FIRST, then summary + payment below */
+  .co-col--form { order: 1; }
+  .co-col--review { position: static; order: 2; margin-top: 20px; }
+}
+
+@media (max-width: 560px) {
+  .co-hero { padding-top: calc(var(--header-h, 80px) + 40px); padding-bottom: 40px; }
+  .woocommerce-billing-fields,
+  .woocommerce-shipping-fields,
+  .woocommerce-additional-fields { padding: 22px 18px; }
+  .co-review-card { padding: 22px 18px; }
+  .woocommerce-checkout .form-row-first,
+  .woocommerce-checkout .form-row-last {
+    width: 100%;
+    float: none;
+    margin: 0 0 18px;
+  }
+}
+
+
+/* ============================================================
+   THANK YOU PAGE  (order-received) — recolored to cs-red
+   ============================================================ */
+.ty-main {
+  min-height: calc(100vh - var(--header-h, 80px));
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(var(--header-h, 80px) + 40px) 0 80px;
+}
+.ty-card { width: 100%; max-width: 780px; margin: 0 auto; }
+
+.ty-check-wrap { display: flex; justify-content: center; margin-bottom: 28px; }
+.ty-check-circle {
+  width: 80px; height: 80px;
+  background: rgba(245, 34, 45, 0.1);
+  border: 1px solid rgba(245, 34, 45, 0.3);
+  display: flex; align-items: center; justify-content: center;
+  animation: tyPop .45s cubic-bezier(.34, 1.56, .64, 1) both;
+}
+@keyframes tyPop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.ty-check-circle svg {
+  width: 38px; height: 38px;
+  color: var(--co-red);
+  stroke-dasharray: 60; stroke-dashoffset: 60;
+  animation: tyDraw .5s .3s ease forwards;
+}
+@keyframes tyDraw { to { stroke-dashoffset: 0; } }
+
+.ty-heading {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(38px, 5vw, 54px);
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: var(--co-red);
+  text-align: center;
+  margin-bottom: 10px;
+}
+.ty-sub { text-align: center; font-size: 15px; color: var(--co-txt2); margin-bottom: 32px; line-height: 1.6; }
+
+.ty-order {
+  display: flex; align-items: center; justify-content: center; gap: 16px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--co-bdr2);
+  padding: 14px 28px; margin: 0 auto 40px; max-width: 420px;
+}
+.ty-order__label { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--co-txt3); }
+.ty-order__num { font-family: 'Barlow Condensed', sans-serif; font-size: 22px; letter-spacing: .06em; }
+.ty-order__copy { background: none; border: none; color: var(--co-txt3); cursor: pointer; padding: 4px; display: flex; transition: color .2s; }
+.ty-order__copy:hover { color: var(--co-red); }
+.ty-order__copy svg { width: 15px; height: 15px; }
+
+.ty-body { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-bottom: 40px; }
+.ty-box { background: var(--co-card); border: 1px solid var(--co-bdr); padding: 24px; }
+.ty-box__title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 15px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--co-txt2); margin-bottom: 16px;
+}
+.ty-items { display: flex; flex-direction: column; gap: 12px; }
+.ty-item { display: flex; align-items: center; gap: 12px; }
+.ty-item__img-wrap {
+  width: 52px; height: 40px;
+  background: rgba(255, 255, 255, .04); border: 1px solid var(--co-bdr);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center; overflow: hidden;
+}
+.ty-item__img { width: 100%; height: 100%; object-fit: contain; }
+.ty-item__info { flex: 1; min-width: 0; }
+.ty-item__name { font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ty-item__meta { font-size: 11px; color: var(--co-txt3); margin-top: 2px; }
+.ty-item__price { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; color: var(--co-red); flex-shrink: 0; }
+
+.ty-total-row { display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; margin-top: 14px; border-top: 1px solid var(--co-bdr); }
+.ty-total-label { font-size: 13px; color: var(--co-txt2); }
+.ty-total-price { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; color: var(--co-red); line-height: 1; }
+
+.ty-steps { display: flex; flex-direction: column; gap: 18px; }
+.ty-step { display: flex; align-items: flex-start; gap: 13px; }
+.ty-step__dot {
+  width: 28px; height: 28px;
+  background: rgba(245, 34, 45, .09); border: 1px solid rgba(245, 34, 45, .22);
+  color: var(--co-red); font-family: 'Barlow Condensed', sans-serif; font-size: 14px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.ty-step__text { font-size: 13px; color: var(--co-txt2); line-height: 1.5; }
+.ty-step__time { display: inline-block; margin-top: 4px; font-size: 11px; color: var(--co-red); font-weight: 600; letter-spacing: .04em; }
+
+.ty-email-notice {
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(245, 34, 45, .06); border: 1px solid rgba(245, 34, 45, .18);
+  padding: 14px 18px; margin-bottom: 32px; font-size: 13px; color: var(--co-txt2);
+}
+.ty-email-notice svg { width: 18px; height: 18px; color: var(--co-red); flex-shrink: 0; }
+.ty-email-notice strong { color: var(--co-txt); }
+
+.ty-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.ty-actions .btn-cs,
+.ty-actions .btn-cs-ghost { min-width: 180px; justify-content: center; padding: 0 36px; height: 50px; }
+
+@media (max-width: 680px) {
+  .ty-body { grid-template-columns: 1fr; gap: 16px; }
+  .ty-order { flex-wrap: wrap; text-align: center; gap: 8px; }
+  .ty-actions { flex-direction: column; align-items: center; }
+  .ty-actions .btn-cs, .ty-actions .btn-cs-ghost { width: 100%; max-width: 320px; }
+}
